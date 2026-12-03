@@ -1,1 +1,1491 @@
+ECON — index.html (GitHub Ready)
+
+Copy this entire file into your GitHub repository as index.html.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ECON — Kids Drawing & Painting App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#004BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63ED',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#485C96',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A8BCFD',
+        'light-on-secondary-container': '#364A83',
+        'light-tertiary': '#973500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BF4500',
+        'light-on-tertiary-container': '#FFEDE7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE2F4',
+        'light-on-surface-variant': '#424655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#B3C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002A76',
+        'dark-primary-container': '#1D63ED',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#162D65',
+        'dark-secondary-container': '#2F447D',
+        'dark-on-secondary-container': '#9FB3F3',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#BF4500',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#424655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#424655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0054D8',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Capriola&family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      --econ-primary: #004BC3;
+      --econ-on-primary: #FFFFFF;
+      --econ-primary-container: #1D63ED;
+      --econ-secondary-container: #A8BCFD;
+      --econ-on-secondary-container: #364A83;
+      --econ-surface: #FAF8FF;
+      --econ-surface-lowest: #FFFFFF;
+      --econ-surface-low: #F2F3FF;
+      --econ-surface-container: #EDEDF9;
+      --econ-on-surface: #191B23;
+      --econ-on-surface-variant: #424655;
+      --econ-outline-variant: #C3C6D7;
+      --econ-error: #BA1A1A;
+      --econ-success: #15803D;
+
+      --econ-radius-sm: 8px;
+      --econ-radius-md: 16px;
+      --econ-radius-lg: 20px;
+      --econ-radius-xl: 28px;
+      --econ-radius-full: 9999px;
+    }
+    body {
+      background-color: var(--econ-surface);
+      color: var(--econ-on-surface);
+      font-family: "Capriola", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    #drawCanvas { touch-action: none; -webkit-user-select: none; user-select: none; cursor: crosshair; }
+    dialog::backdrop { background-color: rgba(0, 0, 0, 0.5); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between">
+
+    <!-- Top App Header -->
+    <header class="px-gutter-lg pt-gutter-md pb-gutter-sm bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">palette</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-primary leading-none" data-design-text-token="headline-md">ECON</h1>
+          <p id="headerSubtitle" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Art Studio</p>
+        </div>
+      </div>
+
+      <!-- Studio Quick Actions -->
+      <div id="studioHeaderActions" class="flex items-center gap-gutter-xs">
+        <button
+          id="undoBtn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Undo"
+          disabled
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant disabled:opacity-40 active:scale-95 transition-transform duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">undo</span>
+        </button>
+        <button
+          id="redoBtn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Redo"
+          disabled
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant disabled:opacity-40 active:scale-95 transition-transform duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redo</span>
+        </button>
+        <button
+          id="clearBtn"
+          data-component-id="button-icon-destructive"
+          data-component-type="button"
+          data-component-variant="destructive"
+          type="button"
+          aria-label="Clear canvas"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container active:scale-95 transition-transform duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+        </button>
+        <button
+          id="saveBtn"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-xs min-h-10 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span class="text-label-lg" data-design-text-token="label-lg">Save</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col px-gutter-md py-gutter-sm gap-gutter-sm">
+
+      <!-- VIEW 1: DRAWING STUDIO -->
+      <section id="studioView" class="flex-1 flex flex-col gap-gutter-sm" aria-label="Drawing Studio">
+
+        <!-- Large Digital Drawing Canvas -->
+        <div class="relative flex-1 min-h-[384px] rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-sm overflow-hidden">
+          <canvas id="drawCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Shape Mode Hint Pill -->
+          <div id="shapeHint" class="hidden absolute top-gutter-sm left-1/2 -translate-x-1/2 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary shadow-md pointer-events-none whitespace-nowrap">
+            <span id="shapeHintText" class="font-label text-label-sm" data-design-text-token="label-sm">Drag on paper to draw a Circle</span>
+          </div>
+        </div>
+
+        <!-- Shape Picker Tray (Visible when Shapes tool is active) -->
+        <div id="shapeTray" class="hidden rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+          <div class="grid grid-cols-5 gap-gutter-xs">
+            <button type="button" data-shape="circle" class="shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-primary text-light-on-primary active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">circle</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Circle</span>
+            </button>
+            <button type="button" data-shape="square" class="shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">square</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Square</span>
+            </button>
+            <button type="button" data-shape="triangle" class="shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">change_history</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Triangle</span>
+            </button>
+            <button type="button" data-shape="star" class="shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Star</span>
+            </button>
+            <button type="button" data-shape="heart" class="shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Heart</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kid-Friendly Controls Dock -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+
+          <!-- Row 1: Tools (Brush, Fill, Eraser, Shapes, AI Magic) -->
+          <div class="grid grid-cols-5 gap-gutter-xs">
+            <button
+              type="button"
+              data-tool="brush"
+              class="tool-btn flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm active:scale-95 transition-transform duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">brush</span>
+              <span class="text-label-sm" data-design-text-token="label-sm">Brush</span>
+            </button>
+            <button
+              type="button"
+              data-tool="fill"
+              class="tool-btn flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">format_color_fill</span>
+              <span class="text-label-sm" data-design-text-token="label-sm">Fill</span>
+            </button>
+            <button
+              type="button"
+              data-tool="eraser"
+              class="tool-btn flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ink_eraser</span>
+              <span class="text-label-sm" data-design-text-token="label-sm">Eraser</span>
+            </button>
+            <button
+              type="button"
+              data-tool="shape"
+              class="tool-btn flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              <span class="text-label-sm" data-design-text-token="label-sm">Shapes</span>
+            </button>
+            <button
+              id="openAiMagicBtn"
+              type="button"
+              class="flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span class="text-label-sm" data-design-text-token="label-sm">AI Magic</span>
+            </button>
+          </div>
+
+          <!-- Row 2: Smart Shapes Toggle & Brush Size Selector -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button
+              id="smartShapeToggle"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_fix_high</span>
+              <span class="text-label-sm" data-design-text-token="label-sm">Smart Shapes</span>
+            </button>
+            <div class="flex items-center gap-gutter-xs bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant" aria-label="Brush sizes">
+              <button type="button" data-size="4" aria-label="Small brush" class="size-btn w-8 h-8 rounded-full flex items-center justify-center transition-transform active:scale-90">
+                <span class="w-1 h-1 rounded-full bg-light-on-surface"></span>
+              </button>
+              <button type="button" data-size="10" aria-label="Medium brush" class="size-btn w-8 h-8 rounded-full bg-light-primary flex items-center justify-center transition-transform active:scale-90">
+                <span class="w-2 h-2 rounded-full bg-light-on-primary"></span>
+              </button>
+              <button type="button" data-size="18" aria-label="Large brush" class="size-btn w-8 h-8 rounded-full flex items-center justify-center transition-transform active:scale-90">
+                <span class="w-3 h-3 rounded-full bg-light-on-surface"></span>
+              </button>
+              <button type="button" data-size="28" aria-label="Jumbo brush" class="size-btn w-8 h-8 rounded-full flex items-center justify-center transition-transform active:scale-90">
+                <span class="w-4 h-4 rounded-full bg-light-on-surface"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 3: Colour Swatches (18 colours) -->
+          <div class="grid grid-cols-6 gap-gutter-sm justify-items-center" aria-label="Colour palette">
+            <button type="button" data-color="#EF4444" aria-label="Red" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #EF4444;"></button>
+            <button type="button" data-color="#FB7185" aria-label="Coral" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #FB7185;"></button>
+            <button type="button" data-color="#F97316" aria-label="Orange" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #F97316;"></button>
+            <button type="button" data-color="#FACC15" aria-label="Yellow" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #FACC15;"></button>
+            <button type="button" data-color="#84CC16" aria-label="Lime" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #84CC16;"></button>
+            <button type="button" data-color="#22C55E" aria-label="Green" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #22C55E;"></button>
+
+            <button type="button" data-color="#14B8A6" aria-label="Teal" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #14B8A6;"></button>
+            <button type="button" data-color="#38BDF8" aria-label="Sky Blue" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #38BDF8;"></button>
+            <button type="button" data-color="#1D63ED" aria-label="ECON Blue" class="color-btn w-9 h-9 rounded-full ring-4 ring-light-primary ring-offset-2 transition-transform active:scale-90" style="background-color: #1D63ED;"></button>
+            <button type="button" data-color="#4F46E5" aria-label="Indigo" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #4F46E5;"></button>
+            <button type="button" data-color="#A855F7" aria-label="Purple" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #A855F7;"></button>
+            <button type="button" data-color="#EC4899" aria-label="Pink" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #EC4899;"></button>
+
+            <button type="button" data-color="#FDBA74" aria-label="Peach" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #FDBA74;"></button>
+            <button type="button" data-color="#C4B5FD" aria-label="Lavender" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #C4B5FD;"></button>
+            <button type="button" data-color="#92400E" aria-label="Brown" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #92400E;"></button>
+            <button type="button" data-color="#94A3B8" aria-label="Grey" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #94A3B8;"></button>
+            <button type="button" data-color="#191B23" aria-label="Black" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #191B23;"></button>
+            <button type="button" data-color="#FFFFFF" aria-label="White" class="color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90" style="background-color: #FFFFFF;"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PERSONAL ARTWORK GALLERY -->
+      <section id="galleryView" class="hidden flex-1 flex flex-col gap-gutter-lg py-gutter-sm" aria-label="Personal Artwork Gallery">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">My Artworks</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap any drawing to view or download.</p>
+          </div>
+          <span id="galleryCountPill" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0 saved</span>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Populated dynamically by script -->
+        </div>
+
+        <!-- Future Feature Teaser: Creative Drawing Challenges -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+        >
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">auto_awesome</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Drawing Challenges</h3>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Coming Soon</span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Fun daily ideas like drawing a blue rocket or a smiling sun are coming in the next version of ECON!
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom App Navigation (Shared Shell) -->
+    <nav class="px-gutter-lg py-gutter-sm bg-light-surface-container-lowest border-t border-light-outline-variant sticky bottom-0 z-20" aria-label="Main navigation">
+      <div
+        data-component-id="tabs-with-icon"
+        data-component-type="tabs"
+        data-component-variant="with-icon"
+      >
+        <div role="tablist" aria-label="ECON Sections" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+          <button
+            role="tab"
+            id="navDrawTab"
+            aria-selected="true"
+            tabindex="0"
+            class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">brush</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Draw</span>
+          </button>
+          <button
+            role="tab"
+            id="navGalleryTab"
+            aria-selected="false"
+            tabindex="-1"
+            class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Gallery</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Clear Canvas Confirmation Modal -->
+  <dialog
+    id="clearModal"
+    role="alertdialog"
+    data-component-id="modal-alert"
+    data-component-type="modal"
+    data-component-variant="alert"
+    aria-labelledby="clearModalTitle"
+    aria-describedby="clearModalBody"
+    class="w-[90vw] max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-xl border border-light-outline-variant backdrop:bg-light-scrim/50"
+  >
+    <header class="mb-gutter-sm">
+      <h2 id="clearModalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Start a Fresh Page?</h2>
+    </header>
+    <div id="clearModalBody" class="mb-gutter-lg">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">This will clear your current drawing. You can still tap Undo if you change your mind.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button id="cancelClearBtn" type="button" class="min-h-12 px-gutter-lg rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg">
+        <span class="text-label-lg" data-design-text-token="label-lg">Keep Drawing</span>
+      </button>
+      <button id="confirmClearBtn" type="button" class="min-h-12 px-gutter-lg rounded-full bg-light-error text-light-on-error font-label text-label-lg">
+        <span class="text-label-lg" data-design-text-token="label-lg">Clear Page</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Artwork Preview Modal -->
+  <dialog
+    id="previewModal"
+    data-component-id="modal-standard"
+    data-component-type="modal"
+    data-component-variant="standard"
+    aria-labelledby="previewModalTitle"
+    class="w-[92vw] max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-xl border border-light-outline-variant backdrop:bg-light-scrim/50"
+  >
+    <header class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+      <div>
+        <h2 id="previewModalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">My Artwork</h2>
+        <p id="previewModalDate" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Saved in ECON</p>
+      </div>
+      <button id="closePreviewBtn" type="button" aria-label="Close preview" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden mb-gutter-lg">
+      <img id="previewModalImg" src="" alt="Saved drawing preview" class="w-full h-auto block" />
+    </div>
+    <footer class="flex items-center justify-between gap-gutter-sm">
+      <button id="loadToStudioBtn" type="button" class="min-h-12 px-gutter-md rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg flex-1">
+        <span class="text-label-lg" data-design-text-token="label-lg">Draw More</span>
+      </button>
+      <button id="modalDownloadBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex-1">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+        <span class="text-label-lg" data-design-text-token="label-lg">Download</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- AI Magic Studio Modal -->
+  <dialog
+    id="aiMagicModal"
+    data-component-id="modal-standard"
+    data-component-type="modal"
+    data-component-variant="standard"
+    aria-labelledby="aiMagicTitle"
+    class="w-[92vw] max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-xl border border-light-outline-variant backdrop:bg-light-scrim/50"
+  >
+    <header class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div>
+          <h2 id="aiMagicTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary leading-none">AI Magic</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Smart helpers for your art</p>
+        </div>
+      </div>
+      <button id="closeAiMagicBtn" type="button" aria-label="Close AI Magic" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Text to Image -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">image_search</span>
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Text to Image</h3>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <input
+            id="aiPromptInput"
+            type="text"
+            placeholder="e.g. Blue rocket, cat, rainbow..."
+            class="flex-1 min-h-10 px-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface"
+          />
+          <button id="aiTextToImgBtn" type="button" class="min-h-10 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm active:scale-95 transition-transform duration-state-change">
+            <span class="text-label-sm" data-design-text-token="label-sm">Create</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-ai-prompt="Blue rocket" class="ai-prompt-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary">Blue Rocket</button>
+          <button type="button" data-ai-prompt="Happy sun" class="ai-prompt-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary">Happy Sun</button>
+          <button type="button" data-ai-prompt="Cute cat" class="ai-prompt-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary">Cute Cat</button>
+          <button type="button" data-ai-prompt="Rainbow" class="ai-prompt-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary">Rainbow</button>
+        </div>
+      </div>
+
+      <!-- 2x2 Grid of AI Canvas Tools -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button id="aiSketchToImgBtn" type="button" class="flex flex-col items-start gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-light-primary active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">brush</span>
+          <span class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Sketch to Image</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Polish rough lines</span>
+        </button>
+
+        <button id="aiCompleteBtn" type="button" class="flex flex-col items-start gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-light-primary active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">wand_stars</span>
+          <span class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Complete Sketch</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Add finishing details</span>
+        </button>
+
+        <button id="aiColoringBtn" type="button" class="flex flex-col items-start gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-light-primary active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">format_color_fill</span>
+          <span class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">AI Coloring</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Suggest &amp; fill colours</span>
+        </button>
+
+        <button id="aiAssistantBtn" type="button" class="flex flex-col items-start gap-gutter-xs p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-light-primary active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">lightbulb</span>
+          <span class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">AI Assistant</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Get drawing tips</span>
+        </button>
+      </div>
+
+      <!-- Background Remover -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Background Remover</h3>
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Import photo &amp; clean backdrop</p>
+        </div>
+        <label for="bgRemoveInput" class="cursor-pointer inline-flex items-center justify-center gap-gutter-xs min-h-10 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+          <span class="text-label-sm" data-design-text-token="label-sm">Import</span>
+        </label>
+        <input id="bgRemoveInput" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- AI Assistant Tip Banner -->
+      <div id="aiAssistantTipBox" class="hidden rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <p id="aiAssistantTipText" class="font-body text-body-md" data-design-text-token="body-md">Try adding a bright yellow sun in the corner!</p>
+        <button id="aiApplyTipBtn" type="button" class="min-h-10 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+          <span class="text-label-sm" data-design-text-token="label-sm">Add</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Friendly Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-success text-on-success shadow-lg flex items-center gap-gutter-xs whitespace-nowrap">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toastText" class="font-label text-label-lg" data-design-text-token="label-lg">Saved to Gallery!</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'econ_saved_artworks_v1';
+
+      const canvas = document.getElementById('drawCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const undoBtn = document.getElementById('undoBtn');
+      const redoBtn = document.getElementById('redoBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const saveBtn = document.getElementById('saveBtn');
+
+      const studioView = document.getElementById('studioView');
+      const galleryView = document.getElementById('galleryView');
+      const studioHeaderActions = document.getElementById('studioHeaderActions');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+      const navDrawTab = document.getElementById('navDrawTab');
+      const navGalleryTab = document.getElementById('navGalleryTab');
+
+      const shapeTray = document.getElementById('shapeTray');
+      const shapeHint = document.getElementById('shapeHint');
+      const shapeHintText = document.getElementById('shapeHintText');
+
+      const clearModal = document.getElementById('clearModal');
+      const cancelClearBtn = document.getElementById('cancelClearBtn');
+      const confirmClearBtn = document.getElementById('confirmClearBtn');
+
+      const previewModal = document.getElementById('previewModal');
+      const previewModalTitle = document.getElementById('previewModalTitle');
+      const previewModalDate = document.getElementById('previewModalDate');
+      const previewModalImg = document.getElementById('previewModalImg');
+      const closePreviewBtn = document.getElementById('closePreviewBtn');
+      const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+      const loadToStudioBtn = document.getElementById('loadToStudioBtn');
+
+      const galleryGrid = document.getElementById('galleryGrid');
+      const galleryCountPill = document.getElementById('galleryCountPill');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+
+      let currentTool = 'brush';
+      let smartShapeEnabled = false;
+      let currentShape = 'circle';
+      let currentColor = '#1D63ED';
+      let currentSize = 10;
+      let isDrawing = false;
+      let points = [];
+      let shapeStart = null;
+      let snapshotBeforeShape = null;
+
+      let history = [];
+      let historyIndex = -1;
+      const MAX_HISTORY = 25;
+
+      let artworks = [];
+      let activePreviewArtwork = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2200);
+      }
+
+      function initCanvasSize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = Math.max(300, Math.floor(rect.width));
+        const height = Math.max(360, Math.floor(rect.height));
+        if (canvas.width !== width || canvas.height !== height) {
+          let prev = null;
+          if (canvas.width > 0 && canvas.height > 0 && historyIndex >= 0) {
+            prev = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          }
+          canvas.width = width;
+          canvas.height = height;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+          if (prev) {
+            ctx.putImageData(prev, 0, 0);
+          }
+          if (history.length === 0) {
+            saveHistoryState();
+          }
+        }
+      }
+
+      function saveHistoryState() {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        history = history.slice(0, historyIndex + 1);
+        history.push(data);
+        if (history.length > MAX_HISTORY) {
+          history.shift();
+        }
+        historyIndex = history.length - 1;
+        updateHistoryButtons();
+      }
+
+      function updateHistoryButtons() {
+        undoBtn.disabled = historyIndex <= 0;
+        redoBtn.disabled = historyIndex >= history.length - 1;
+      }
+
+      undoBtn.addEventListener('click', () => {
+        if (historyIndex > 0) {
+          historyIndex--;
+          ctx.putImageData(history[historyIndex], 0, 0);
+          updateHistoryButtons();
+        }
+      });
+
+      redoBtn.addEventListener('click', () => {
+        if (historyIndex < history.length - 1) {
+          historyIndex++;
+          ctx.putImageData(history[historyIndex], 0, 0);
+          updateHistoryButtons();
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        clearModal.showModal();
+      });
+
+      cancelClearBtn.addEventListener('click', () => {
+        clearModal.close();
+      });
+
+      confirmClearBtn.addEventListener('click', () => {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        saveHistoryState();
+        clearModal.close();
+        showToast('Fresh white page!');
+      });
+
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (canvas.width / rect.width),
+          y: (e.clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function drawSmoothStroke(pts) {
+        if (pts.length < 2) return;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = currentTool === 'eraser' ? currentSize * 1.6 : currentSize;
+        ctx.strokeStyle = currentTool === 'eraser' ? '#FFFFFF' : currentColor;
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const midX = (pts[i].x + pts[i + 1].x) / 2;
+          const midY = (pts[i].y + pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last.x, last.y);
+        ctx.stroke();
+      }
+
+      function drawShapeOnCtx(targetCtx, shape, start, end, color, lineWidth) {
+        const cx = (start.x + end.x) / 2;
+        const cy = (start.y + end.y) / 2;
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        const radius = Math.max(18, Math.hypot(dx, dy) / 2);
+
+        targetCtx.save();
+        targetCtx.strokeStyle = color;
+        targetCtx.lineWidth = Math.max(3, Math.min(10, lineWidth * 0.6));
+        targetCtx.lineJoin = 'round';
+        targetCtx.lineCap = 'round';
+        targetCtx.beginPath();
+
+        if (shape === 'circle') {
+          targetCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        } else if (shape === 'square') {
+          const size = Math.max(32, Math.max(Math.abs(dx), Math.abs(dy)));
+          targetCtx.rect(cx - size / 2, cy - size / 2, size, size);
+        } else if (shape === 'triangle') {
+          targetCtx.moveTo(cx, cy - radius);
+          targetCtx.lineTo(cx + radius * 0.9, cy + radius * 0.8);
+          targetCtx.lineTo(cx - radius * 0.9, cy + radius * 0.8);
+          targetCtx.closePath();
+        } else if (shape === 'star') {
+          const spikes = 5;
+          const outer = radius;
+          const inner = radius * 0.45;
+          let rot = (Math.PI / 2) * 3;
+          const step = Math.PI / spikes;
+          targetCtx.moveTo(cx, cy - outer);
+          for (let i = 0; i < spikes; i++) {
+            targetCtx.lineTo(cx + Math.cos(rot) * outer, cy + Math.sin(rot) * outer);
+            rot += step;
+            targetCtx.lineTo(cx + Math.cos(rot) * inner, cy + Math.sin(rot) * inner);
+            rot += step;
+          }
+          targetCtx.closePath();
+        } else if (shape === 'heart') {
+          const s = radius * 0.9;
+          targetCtx.moveTo(cx, cy + s * 0.75);
+          targetCtx.bezierCurveTo(cx - s * 1.4, cy - s * 0.1, cx - s * 0.7, cy - s * 1.1, cx, cy - s * 0.35);
+          targetCtx.bezierCurveTo(cx + s * 0.7, cy - s * 1.1, cx + s * 1.4, cy - s * 0.1, cx, cy + s * 0.75);
+          targetCtx.closePath();
+        }
+
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function hexToRgba(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 255];
+      }
+
+      function floodFill(startX, startY, fillHex) {
+        const w = canvas.width;
+        const h = canvas.height;
+        if (startX < 0 || startY < 0 || startX >= w || startY >= h) return;
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+        const startIdx = (startY * w + startX) * 4;
+        const sr = data[startIdx];
+        const sg = data[startIdx + 1];
+        const sb = data[startIdx + 2];
+        const sa = data[startIdx + 3];
+        const [fr, fg, fb, fa] = hexToRgba(fillHex);
+
+        if (Math.abs(sr - fr) < 4 && Math.abs(sg - fg) < 4 && Math.abs(sb - fb) < 4 && Math.abs(sa - fa) < 4) {
+          return;
+        }
+
+        const tolerance = 38;
+        const visited = new Uint8Array(w * h);
+        const stack = new Int32Array(w * h * 2);
+        let sp = 0;
+        stack[sp++] = startX;
+        stack[sp++] = startY;
+
+        while (sp > 0) {
+          const y = stack[--sp];
+          const x = stack[--sp];
+          if (x < 0 || x >= w || y < 0 || y >= h) continue;
+          const pos = y * w + x;
+          if (visited[pos]) continue;
+          const idx = pos * 4;
+          if (
+            Math.abs(data[idx] - sr) > tolerance ||
+            Math.abs(data[idx + 1] - sg) > tolerance ||
+            Math.abs(data[idx + 2] - sb) > tolerance
+          ) {
+            continue;
+          }
+          visited[pos] = 1;
+          data[idx] = fr;
+          data[idx + 1] = fg;
+          data[idx + 2] = fb;
+          data[idx + 3] = fa;
+
+          stack[sp++] = x + 1; stack[sp++] = y;
+          stack[sp++] = x - 1; stack[sp++] = y;
+          stack[sp++] = x; stack[sp++] = y + 1;
+          stack[sp++] = x; stack[sp++] = y - 1;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const pt = getPoint(e);
+
+        if (currentTool === 'fill') {
+          floodFill(Math.floor(pt.x), Math.floor(pt.y), currentColor);
+          saveHistoryState();
+          return;
+        }
+
+        canvas.setPointerCapture(e.pointerId);
+        isDrawing = true;
+
+        if (currentTool === 'shape') {
+          shapeStart = pt;
+          snapshotBeforeShape = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        } else {
+          if (currentTool === 'brush' && smartShapeEnabled) {
+            snapshotBeforeShape = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          }
+          points = [pt];
+          ctx.fillStyle = currentTool === 'eraser' ? '#FFFFFF' : currentColor;
+          ctx.beginPath();
+          const r = (currentTool === 'eraser' ? currentSize * 1.6 : currentSize) / 2;
+          ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pt = getPoint(e);
+
+        if (currentTool === 'shape') {
+          ctx.putImageData(snapshotBeforeShape, 0, 0);
+          drawShapeOnCtx(ctx, currentShape, shapeStart, pt, currentColor, currentSize);
+        } else {
+          points.push(pt);
+          drawSmoothStroke(points.slice(-3));
+        }
+      });
+
+      function recognizeRoughShape(pts) {
+        if (pts.length < 12) return null;
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        pts.forEach((p) => {
+          if (p.x < minX) minX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y > maxY) maxY = p.y;
+        });
+        const w = maxX - minX;
+        const h = maxY - minY;
+        if (w < 28 || h < 28) return null;
+        const closedDist = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y);
+        if (closedDist > Math.max(w, h) * 0.45) return null;
+
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const radii = pts.map((p) => Math.hypot(p.x - cx, p.y - cy));
+        const avgR = radii.reduce((a, b) => a + b, 0) / radii.length;
+        const variance = radii.reduce((a, r) => a + Math.abs(r - avgR), 0) / radii.length;
+        const ratio = Math.min(w, h) / Math.max(w, h);
+
+        if (variance / avgR < 0.19 && ratio > 0.65) {
+          return { type: 'circle', start: { x: minX, y: minY }, end: { x: maxX, y: maxY } };
+        }
+        const topWidth = pts.filter((p) => p.y < minY + h * 0.25).reduce((acc, p) => ({ min: Math.min(acc.min, p.x), max: Math.max(acc.max, p.x) }), { min: Infinity, max: -Infinity });
+        const botWidth = pts.filter((p) => p.y > maxY - h * 0.25).reduce((acc, p) => ({ min: Math.min(acc.min, p.x), max: Math.max(acc.max, p.x) }), { min: Infinity, max: -Infinity });
+        if ((topWidth.max - topWidth.min) < w * 0.45 && (botWidth.max - botWidth.min) > w * 0.6) {
+          return { type: 'triangle', start: { x: minX, y: minY }, end: { x: maxX, y: maxY } };
+        }
+        return { type: 'square', start: { x: minX, y: minY }, end: { x: maxX, y: maxY } };
+      }
+
+      function finishStroke(e) {
+        if (!isDrawing) return;
+        isDrawing = false;
+        if (currentTool === 'shape' && shapeStart) {
+          const pt = getPoint(e);
+          ctx.putImageData(snapshotBeforeShape, 0, 0);
+          drawShapeOnCtx(ctx, currentShape, shapeStart, pt, currentColor, currentSize);
+          shapeStart = null;
+          snapshotBeforeShape = null;
+        } else if (currentTool === 'brush' && smartShapeEnabled && snapshotBeforeShape) {
+          const recognized = recognizeRoughShape(points);
+          if (recognized) {
+            ctx.putImageData(snapshotBeforeShape, 0, 0);
+            drawShapeOnCtx(ctx, recognized.type, recognized.start, recognized.end, currentColor, currentSize);
+            showToast('Snapped to ' + recognized.type + '!');
+          }
+          snapshotBeforeShape = null;
+        }
+        points = [];
+        saveHistoryState();
+      }
+
+      canvas.addEventListener('pointerup', finishStroke);
+      canvas.addEventListener('pointercancel', finishStroke);
+
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTool = btn.dataset.tool;
+          document.querySelectorAll('.tool-btn').forEach((b) => {
+            const active = b.dataset.tool === currentTool;
+            b.className = active
+              ? 'tool-btn flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm active:scale-95 transition-transform duration-state-change'
+              : 'tool-btn flex flex-col items-center justify-center gap-gutter-xs min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change';
+          });
+          if (currentTool === 'shape') {
+            shapeTray.classList.remove('hidden');
+            shapeHint.classList.remove('hidden');
+          } else {
+            shapeTray.classList.add('hidden');
+            shapeHint.classList.add('hidden');
+          }
+        });
+      });
+
+      document.querySelectorAll('.shape-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentShape = btn.dataset.shape;
+          const label = currentShape.charAt(0).toUpperCase() + currentShape.slice(1);
+          shapeHintText.textContent = 'Drag on paper to draw a ' + label;
+          document.querySelectorAll('.shape-btn').forEach((b) => {
+            const active = b.dataset.shape === currentShape;
+            b.className = active
+              ? 'shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-primary text-light-on-primary active:scale-95 transition-transform duration-state-change'
+              : 'shape-btn flex flex-col items-center justify-center py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant active:scale-95 transition-transform duration-state-change';
+          });
+        });
+      });
+
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentSize = Number(btn.dataset.size);
+          document.querySelectorAll('.size-btn').forEach((b) => {
+            const active = Number(b.dataset.size) === currentSize;
+            const dot = b.querySelector('span');
+            b.className = active
+              ? 'size-btn w-8 h-8 rounded-full bg-light-primary flex items-center justify-center transition-transform active:scale-90'
+              : 'size-btn w-8 h-8 rounded-full flex items-center justify-center transition-transform active:scale-90';
+            dot.classList.toggle('bg-light-on-primary', active);
+            dot.classList.toggle('bg-light-on-surface', !active);
+          });
+        });
+      });
+
+      document.querySelectorAll('.color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentColor = btn.dataset.color;
+          if (currentTool === 'eraser') {
+            document.querySelector('.tool-btn[data-tool="brush"]').click();
+          }
+          document.querySelectorAll('.color-btn').forEach((b) => {
+            const active = b.dataset.color === currentColor;
+            b.className = active
+              ? 'color-btn w-9 h-9 rounded-full ring-4 ring-light-primary ring-offset-2 transition-transform active:scale-90'
+              : 'color-btn w-9 h-9 rounded-full border border-light-outline-variant transition-transform active:scale-90';
+          });
+        });
+      });
+
+      function createStarterArtworks() {
+        const off = document.createElement('canvas');
+        off.width = 360;
+        off.height = 280;
+        const octx = off.getContext('2d');
+
+        octx.fillStyle = '#38BDF8';
+        octx.fillRect(0, 0, 360, 200);
+        octx.fillStyle = '#22C55E';
+        octx.fillRect(0, 200, 360, 80);
+        octx.fillStyle = '#FACC15';
+        octx.beginPath();
+        octx.arc(85, 75, 36, 0, Math.PI * 2);
+        octx.fill();
+        octx.fillStyle = '#FFFFFF';
+        octx.beginPath();
+        octx.arc(230, 80, 24, 0, Math.PI * 2);
+        octx.arc(255, 75, 28, 0, Math.PI * 2);
+        octx.arc(282, 82, 22, 0, Math.PI * 2);
+        octx.fill();
+        const sunnyUrl = off.toDataURL('image/png');
+
+        octx.fillStyle = '#EFF6FF';
+        octx.fillRect(0, 0, 360, 280);
+        octx.fillStyle = '#1D63ED';
+        octx.beginPath();
+        octx.moveTo(180, 40);
+        octx.quadraticCurveTo(225, 110, 210, 195);
+        octx.lineTo(150, 195);
+        octx.quadraticCurveTo(135, 110, 180, 40);
+        octx.fill();
+        octx.fillStyle = '#FFFFFF';
+        octx.beginPath();
+        octx.arc(180, 120, 18, 0, Math.PI * 2);
+        octx.fill();
+        octx.fillStyle = '#F97316';
+        octx.beginPath();
+        octx.moveTo(160, 195);
+        octx.lineTo(180, 245);
+        octx.lineTo(200, 195);
+        octx.fill();
+        const rocketUrl = off.toDataURL('image/png');
+
+        return [
+          { id: 'starter-1', title: 'Sunny Day', date: 'Starter Art', dataUrl: sunnyUrl },
+          { id: 'starter-2', title: 'Blue Rocket', date: 'Starter Art', dataUrl: rocketUrl }
+        ];
+      }
+
+      function loadArtworks() {
+        let saved = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+        if (Array.isArray(saved) && saved.length > 0) {
+          artworks = saved;
+        } else {
+          artworks = createStarterArtworks();
+          persistArtworks();
+        }
+        renderGallery();
+      }
+
+      function persistArtworks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(artworks));
+        } catch (e) {}
+      }
+
+      function downloadArtwork(art) {
+        const a = document.createElement('a');
+        a.href = art.dataUrl;
+        a.setAttribute('download', art.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Downloaded ' + art.title + '!');
+      }
+
+      function openPreview(art) {
+        activePreviewArtwork = art;
+        previewModalTitle.textContent = art.title;
+        previewModalDate.textContent = art.date;
+        previewModalImg.src = art.dataUrl;
+        previewModal.showModal();
+      }
+
+      closePreviewBtn.addEventListener('click', () => previewModal.close());
+      modalDownloadBtn.addEventListener('click', () => {
+        if (activePreviewArtwork) downloadArtwork(activePreviewArtwork);
+      });
+      loadToStudioBtn.addEventListener('click', () => {
+        if (!activePreviewArtwork) return;
+        const img = new Image();
+        img.onload = () => {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          saveHistoryState();
+          previewModal.close();
+          switchTab('draw');
+          showToast('Loaded into studio!');
+        };
+        img.src = activePreviewArtwork.dataUrl;
+      });
+
+      function renderGallery() {
+        galleryCountPill.textContent = artworks.length + ' saved';
+        galleryGrid.innerHTML = '';
+
+        artworks.forEach((art) => {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shadow-sm flex flex-col justify-between gap-gutter-sm';
+
+          card.innerHTML = `
+            <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden cursor-pointer">
+              <img src="${art.dataUrl}" alt="${art.title}" class="w-full h-full object-cover block" />
+            </div>
+            <header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">${art.title}</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">${art.date}</p>
+            </header>
+            <footer class="flex items-center gap-gutter-xs pt-gutter-xs">
+              <button type="button" class="view-art-btn flex-1 min-h-10 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change">
+                <span class="text-label-sm" data-design-text-token="label-sm">View</span>
+              </button>
+              <button type="button" aria-label="Download ${art.title}" class="dl-art-btn w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </footer>
+          `;
+
+          card.querySelector('img').addEventListener('click', () => openPreview(art));
+          card.querySelector('.view-art-btn').addEventListener('click', () => openPreview(art));
+          card.querySelector('.dl-art-btn').addEventListener('click', () => downloadArtwork(art));
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      saveBtn.addEventListener('click', () => {
+        const dataUrl = canvas.toDataURL('image/png');
+        const nextNum = artworks.length + 1;
+        const newArt = {
+          id: 'art-' + Date.now(),
+          title: 'My Drawing #' + nextNum,
+          date: 'Just now',
+          dataUrl: dataUrl
+        };
+        artworks.unshift(newArt);
+        persistArtworks();
+        renderGallery();
+        showToast('Saved to Gallery!');
+      });
+
+      function switchTab(tab) {
+        const isDraw = tab === 'draw';
+        studioView.classList.toggle('hidden', !isDraw);
+        galleryView.classList.toggle('hidden', isDraw);
+        studioHeaderActions.classList.toggle('hidden', !isDraw);
+        headerSubtitle.textContent = isDraw ? 'Art Studio' : 'My Gallery';
+
+        navDrawTab.setAttribute('aria-selected', String(isDraw));
+        navGalleryTab.setAttribute('aria-selected', String(!isDraw));
+        navDrawTab.className = isDraw
+          ? 'inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change'
+          : 'inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change';
+        navGalleryTab.className = !isDraw
+          ? 'inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change'
+          : 'inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change';
+
+        if (isDraw) {
+          requestAnimationFrame(initCanvasSize);
+        }
+      }
+
+      navDrawTab.addEventListener('click', () => switchTab('draw'));
+      navGalleryTab.addEventListener('click', () => switchTab('gallery'));
+
+      window.addEventListener('resize', () => {
+        if (!studioView.classList.contains('hidden')) {
+          initCanvasSize();
+        }
+      });
+
+      // Smart Shapes Toggle
+      const smartShapeToggle = document.getElementById('smartShapeToggle');
+      smartShapeToggle.addEventListener('click', () => {
+        smartShapeEnabled = !smartShapeEnabled;
+        smartShapeToggle.setAttribute('aria-pressed', String(smartShapeEnabled));
+        smartShapeToggle.className = smartShapeEnabled
+          ? 'inline-flex items-center gap-gutter-xs min-h-10 px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm active:scale-95 transition-transform duration-state-change'
+          : 'inline-flex items-center gap-gutter-xs min-h-10 px-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm active:scale-95 transition-transform duration-state-change';
+        showToast(smartShapeEnabled ? 'Smart Shapes ON!' : 'Smart Shapes OFF');
+      });
+
+      // AI Magic Modal Controls
+      const openAiMagicBtn = document.getElementById('openAiMagicBtn');
+      const aiMagicModal = document.getElementById('aiMagicModal');
+      const closeAiMagicBtn = document.getElementById('closeAiMagicBtn');
+      const aiPromptInput = document.getElementById('aiPromptInput');
+      const aiTextToImgBtn = document.getElementById('aiTextToImgBtn');
+      const aiSketchToImgBtn = document.getElementById('aiSketchToImgBtn');
+      const aiCompleteBtn = document.getElementById('aiCompleteBtn');
+      const aiColoringBtn = document.getElementById('aiColoringBtn');
+      const aiAssistantBtn = document.getElementById('aiAssistantBtn');
+      const aiAssistantTipBox = document.getElementById('aiAssistantTipBox');
+      const aiAssistantTipText = document.getElementById('aiAssistantTipText');
+      const aiApplyTipBtn = document.getElementById('aiApplyTipBtn');
+      const bgRemoveInput = document.getElementById('bgRemoveInput');
+
+      openAiMagicBtn.addEventListener('click', () => aiMagicModal.showModal());
+      closeAiMagicBtn.addEventListener('click', () => aiMagicModal.close());
+
+      document.querySelectorAll('.ai-prompt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          aiPromptInput.value = chip.dataset.aiPrompt;
+        });
+      });
+
+      function renderIllustrationFromPrompt(promptText) {
+        const p = (promptText || '').toLowerCase();
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        if (p.includes('rocket') || p.includes('space')) {
+          ctx.fillStyle = '#EFF6FF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#1D63ED';
+          ctx.beginPath();
+          ctx.moveTo(w / 2, h * 0.16);
+          ctx.quadraticCurveTo(w * 0.65, h * 0.42, w * 0.59, h * 0.68);
+          ctx.lineTo(w * 0.41, h * 0.68);
+          ctx.quadraticCurveTo(w * 0.35, h * 0.42, w / 2, h * 0.16);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(w / 2, h * 0.42, w * 0.06, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#F97316';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.44, h * 0.68);
+          ctx.lineTo(w / 2, h * 0.85);
+          ctx.lineTo(w * 0.56, h * 0.68);
+          ctx.fill();
+        } else if (p.includes('cat') || p.includes('pet')) {
+          ctx.fillStyle = '#FEF3C7';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#F97316';
+          ctx.beginPath();
+          ctx.arc(w / 2, h * 0.54, w * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(w * 0.33, h * 0.41);
+          ctx.lineTo(w * 0.35, h * 0.25);
+          ctx.lineTo(w * 0.46, h * 0.36);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(w * 0.67, h * 0.41);
+          ctx.lineTo(w * 0.65, h * 0.25);
+          ctx.lineTo(w * 0.54, h * 0.36);
+          ctx.fill();
+          ctx.fillStyle = '#191B23';
+          ctx.beginPath();
+          ctx.arc(w * 0.43, h * 0.51, 6, 0, Math.PI * 2);
+          ctx.arc(w * 0.57, h * 0.51, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#191B23';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(w / 2, h * 0.58, 16, 0, Math.PI);
+          ctx.stroke();
+        } else if (p.includes('rainbow')) {
+          ctx.fillStyle = '#EFF6FF';
+          ctx.fillRect(0, 0, w, h);
+          const bands = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#1D63ED', '#A855F7'];
+          bands.forEach((col, i) => {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.arc(w / 2, h * 0.72, w * 0.42 - i * 15, Math.PI, 0);
+            ctx.stroke();
+          });
+        } else {
+          ctx.fillStyle = '#38BDF8';
+          ctx.fillRect(0, 0, w, h * 0.7);
+          ctx.fillStyle = '#22C55E';
+          ctx.fillRect(0, h * 0.7, w, h * 0.3);
+          ctx.fillStyle = '#FACC15';
+          ctx.beginPath();
+          ctx.arc(w * 0.26, h * 0.26, w * 0.12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(w * 0.65, h * 0.28, 22, 0, Math.PI * 2);
+          ctx.arc(w * 0.73, h * 0.26, 26, 0, Math.PI * 2);
+          ctx.arc(w * 0.81, h * 0.29, 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        saveHistoryState();
+      }
+
+      aiTextToImgBtn.addEventListener('click', () => {
+        const prompt = aiPromptInput.value.trim() || 'Happy sun';
+        renderIllustrationFromPrompt(prompt);
+        aiMagicModal.close();
+        showToast('Created "' + prompt + '"!');
+      });
+
+      // AI Sketch to Image: smooth & enhance existing strokes
+      aiSketchToImgBtn.addEventListener('click', () => {
+        const w = canvas.width;
+        const h = canvas.height;
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d');
+        octx.filter = 'contrast(1.35) saturate(1.25)';
+        octx.drawImage(canvas, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(off, 0, 0);
+        saveHistoryState();
+        aiMagicModal.close();
+        showToast('Sketch polished!');
+      });
+
+      // Drawing Completion: add sky, ground, and cheerful sparkles
+      aiCompleteBtn.addEventListener('click', () => {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#EFF6FF';
+        ctx.fillRect(0, 0, w, h * 0.75);
+        ctx.fillStyle = '#DCFCE7';
+        ctx.fillRect(0, h * 0.75, w, h * 0.25);
+        ctx.restore();
+        drawShapeOnCtx(ctx, 'star', { x: w * 0.8, y: h * 0.1 }, { x: w * 0.9, y: h * 0.2 }, '#FACC15', 6);
+        drawShapeOnCtx(ctx, 'star', { x: w * 0.1, y: h * 0.12 }, { x: w * 0.18, y: h * 0.2 }, '#38BDF8', 6);
+        saveHistoryState();
+        aiMagicModal.close();
+        showToast('Added finishing details!');
+      });
+
+      // AI Coloring: apply soft vibrant tint & switch to complementary brush colour
+      aiColoringBtn.addEventListener('click', () => {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
+        ctx.fillRect(0, 0, w, h * 0.55);
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        ctx.fillRect(0, h * 0.55, w, h * 0.45);
+        ctx.restore();
+        saveHistoryState();
+        aiMagicModal.close();
+        showToast('AI colours applied!');
+      });
+
+      // AI Drawing Assistant: context-aware tips + one-tap add
+      const assistantTips = [
+        { text: 'Try adding a bright yellow sun in the top corner!', fn: () => drawShapeOnCtx(ctx, 'circle', { x: 24, y: 24 }, { x: 84, y: 84 }, '#FACC15', 8) },
+        { text: 'Add a glowing blue star to make your art shine!', fn: () => drawShapeOnCtx(ctx, 'star', { x: canvas.width - 90, y: 28 }, { x: canvas.width - 28, y: 90 }, '#1D63ED', 8) },
+        { text: 'Add a friendly pink heart in the center!', fn: () => drawShapeOnCtx(ctx, 'heart', { x: canvas.width / 2 - 36, y: canvas.height / 2 - 36 }, { x: canvas.width / 2 + 36, y: canvas.height / 2 + 36 }, '#EC4899', 8) }
+      ];
+      let currentTipIndex = 0;
+
+      aiAssistantBtn.addEventListener('click', () => {
+        currentTipIndex = (currentTipIndex + 1) % assistantTips.length;
+        aiAssistantTipText.textContent = assistantTips[currentTipIndex].text;
+        aiAssistantTipBox.classList.remove('hidden');
+      });
+
+      aiApplyTipBtn.addEventListener('click', () => {
+        assistantTips[currentTipIndex].fn();
+        saveHistoryState();
+        aiMagicModal.close();
+        showToast('Added to your drawing!');
+      });
+
+      // Background Remover: import image and remove light/white background onto canvas
+      bgRemoveInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const off = document.createElement('canvas');
+            off.width = canvas.width;
+            off.height = canvas.height;
+            const octx = off.getContext('2d');
+            octx.drawImage(img, 0, 0, off.width, off.height);
+            const imgData = octx.getImageData(0, 0, off.width, off.height);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 225) {
+                d[i + 3] = 0;
+              }
+            }
+            octx.putImageData(imgData, 0, 0);
+            ctx.drawImage(off, 0, 0);
+            saveHistoryState();
+            aiMagicModal.close();
+            showToast('Background removed!');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        bgRemoveInput.value = '';
+      });
+
+      initCanvasSize();
+      loadArtworks();
+    })();
+  </script>
+</body>
+</html>
+
 
